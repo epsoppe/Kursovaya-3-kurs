@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Учебная клиентская система бронирования мест в кинотеатре">
+  <title>Киноплан — бронирование мест</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#schedule" aria-label="Киноплан, афиша"><span class="logo">▶</span> кино<span>план.</span></a>
+      <nav aria-label="Основная навигация">
+        <a id="nav-schedule" href="#schedule" aria-current="page">Афиша</a>
+        <a id="nav-bookings" href="#bookings">Мои брони <span id="booking-count" class="count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div id="storage-error" role="alert" class="alert" hidden><span id="storage-message"></span><button id="reset-storage" class="button secondary">Восстановить данные</button></div>
+    <div id="notice" role="status" aria-live="polite" class="notice" hidden></div>
+    <section id="schedule-view">
+      <div class="intro"><div><p class="eyebrow">КИНОТЕАТР · АФИША</p><h1>Время для кино.</h1><p class="sub">Выберите фильм, сеанс и любимое место в зале.</p></div></div>
+      <div class="schedule-head"><h2>Расписание сеансов</h2><div class="filters"><label class="sr-only" for="search">Поиск фильма</label><input id="search" type="search" placeholder="Поиск фильма"><label class="sr-only" for="sort">Сортировка</label><select id="sort"><option value="time">По времени</option><option value="price">По цене</option></select></div></div>
+      <div id="dates" class="dates" aria-label="Дата сеанса"></div>
+      <div id="films" class="films"></div>
+    </section>
+    <section id="booking-view" hidden>
+      <button id="back" class="back">← Назад к расписанию</button>
+      <div class="booking-header"><div><p class="eyebrow">ВЫБОР МЕСТ</p><h1 id="booking-title"></h1><p id="booking-info" class="sub"></p></div></div>
+      <div class="booking-layout">
+        <div class="hall panel"><h2>Схема зала</h2><div class="screen">ЭКРАН</div><div id="seat-map" class="seat-map" aria-label="Места в зрительном зале"></div>
+          <div class="legend"><span><i class="swatch free"></i>Свободно</span><span><i class="swatch taken"></i>Занято</span><span><i class="swatch selected"></i>Выбрано</span></div>
+        </div>
+        <aside class="summary panel"><h2 id="summary-title">Ваш заказ</h2><div id="seat-limit" class="seat-limit" aria-live="polite">Выбрано: 0 из 4 мест</div><div id="selected-list" class="selected-list"></div><hr><div class="price-line"><span>Стоимость места</span><span id="unit-price"></span></div><div class="price-line total"><strong>Итого</strong><strong id="total-price">0 ₽</strong></div><button id="confirm-booking" class="button primary" disabled>Забронировать</button><button id="clear-seats" class="button secondary">Снять выбор</button><p class="fineprint">Бронь сохраняется в этом браузере. Оплата не требуется.</p><div id="booking-error" role="alert" class="inline-error" hidden></div></aside>
+      </div>
+    </section>
+    <section id="bookings-view" hidden>
+      <div class="intro"><div><p class="eyebrow">ВАШИ ПОСЕЩЕНИЯ</p><h1>Мои бронирования</h1><p class="sub">Просматривайте, изменяйте и отменяйте свои брони.</p></div></div>
+      <div id="bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Киноплан · Курсовой проект</span><span>Демонстрационное расписание</span></footer>
+  <dialog id="cancel-dialog"><form method="dialog"><h2>Отменить бронирование?</h2><p>Места снова станут доступны для выбора.</p><div class="dialog-actions"><button value="close" class="button secondary">Оставить</button><button value="cancel" class="button danger">Отменить бронь</button></div></form></dialog>
+  <dialog id="reset-dialog"><form method="dialog"><h2>Восстановить данные?</h2><p>Некорректные локальные данные будут заменены пустым списком броней.</p><div class="dialog-actions"><button value="close" class="button secondary">Назад</button><button value="reset" class="button danger">Восстановить</button></div></form></dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
